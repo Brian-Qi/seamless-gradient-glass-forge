@@ -7,7 +7,6 @@
 > **作者与致谢**
 > - 原作者：**白鸦工坊**（Bilibili）— <https://space.bilibili.com/3747584065670513?spm_id_from=333.337.0.0>
 > - Fabric 移植：**iXce903** — <https://github.com/iXce903/seamless-gradient-glass>
-> - Forge / NeoForge 移植：**Brian-Qi** — <https://github.com/Brian-Qi/seamless-gradient-glass-forge>
 
 ## 源码与直接下载
 
@@ -86,7 +85,6 @@ cd neoforge/versions/1.20.1 && ./gradlew build
 
 - **原作者**：**白鸦工坊**（Bilibili）— <https://space.bilibili.com/3747584065670513?spm_id_from=333.337.0.0>
 - **Fabric 移植**：**iXce903** — <https://github.com/iXce903/seamless-gradient-glass>
-- **Forge / NeoForge 移植**：**Brian-Qi** — <https://github.com/Brian-Qi/seamless-gradient-glass-forge>
 
 ## 移植、改编与再分发许可
 
