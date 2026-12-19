@@ -1,6 +1,11 @@
 # Seamless Gradient Glass — Forge / NeoForge 移植
 
-把 [iXce903/seamless-gradient-glass](https://github.com/iXce903/seamless-gradient-glass)（Fabric）移植到 **Forge** 与 **NeoForge**，覆盖 Minecraft **1.20.1、1.21.1、1.21.10、26.1.2、26.2、26.3** 六个版本。
+在原作（作者：**白鸦工坊**）与 [iXce903/seamless-gradient-glass](https://github.com/iXce903/seamless-gradient-glass)（Fabric 移植）的基础上，移植到 **Forge** 与 **NeoForge**，覆盖 Minecraft **1.20.1、1.21.1、1.21.10、26.1.2、26.2、26.3** 六个版本。
+
+> **作者与致谢**
+> - 原作者：**白鸦工坊**（Bilibili）— <https://space.bilibili.com/3747584065670513?spm_id_from=333.337.0.0>
+> - Fabric 移植：**iXce903** — <https://github.com/iXce903/seamless-gradient-glass>
+> - Forge / NeoForge 移植：**Brian-Qi** — <https://github.com/Brian-Qi/seamless-gradient-glass-forge>
 
 原版功能全部保留：连接玻璃（清玻璃、16 色染色玻璃、遮光玻璃、信标底座、玻璃板）之间的无缝连接与逐顶点颜色渐变、清玻璃与染色玻璃交界的彩色雾化过渡、资源包 CTM 连接材质支持、信标光束逐段变色渐变与光束染色（清玻璃/玻璃板被光束染色）。纯客户端模组，不需要数据包，旧存档直接生效。
 
@@ -74,6 +79,12 @@ cd neoforge/versions/1.20.1 && ./gradlew build
 - **信标**：1.20.1/1.21.1 无 MixinExtras，`BeaconRendererMixin` 用纯 Mixin 实现逐段渐变；1.21.10/26.x 使用 MixinExtras。
 - **1.20.1 NeoForge**：与 Forge 1.20.1 使用同一套包名（`net.minecraftforge.*`），源码复用 Forge 1.20.1 移植，仅构建改用 `legacyforge` 插件并重新 reobf。
 
+## 作者与致谢
+
+- **原作者**：**白鸦工坊**（Bilibili）— <https://space.bilibili.com/3747584065670513?spm_id_from=333.337.0.0>
+- **Fabric 移植**：**iXce903** — <https://github.com/iXce903/seamless-gradient-glass>
+- **Forge / NeoForge 移植**：**Brian-Qi** — <https://github.com/Brian-Qi/seamless-gradient-glass-forge>
+
 ## 许可
 
-MIT License，原作者 iXce903；移植部分同样以 MIT 发布。详见 [LICENSE](LICENSE)。
+MIT License；原版设计归原作者白鸦工坊所有，Fabric 移植归 iXce903，Forge/NeoForge 移植部分由 Brian-Qi 完成。详见 [LICENSE](LICENSE)。

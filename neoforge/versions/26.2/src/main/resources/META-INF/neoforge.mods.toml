@@ -7,7 +7,7 @@ issueTrackerURL="https://github.com/iXce903/seamless-gradient-glass/issues"
 modId="gradientglass"
 version="${version}"
 displayName="Seamless Gradient Glass"
-authors="iXce903"
+authors="白鸦工坊 (原作者), iXce903 (Fabric 移植), Brian-Qi (Forge/NeoForge 移植)"
 logoFile="assets/gradientglass/icon.png"
 description='''Connected glass with smooth transitions between neighboring dye colors.'''
 
