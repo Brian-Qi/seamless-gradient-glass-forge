@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "package": "com.ixce.gradientglass.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "BeaconBlockEntityMixin",
+    "BeaconRendererMixin",
+    "BlockModelLighterMixin",
+    "ClientLevelMixin",
+    "ModelBlockRendererMixin",
+    "MovingBlockRenderStateMixin",
+    "PistonHeadRendererMixin",
+    "QuickCraftPreviewMixin",
+    "SpriteSourcesAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

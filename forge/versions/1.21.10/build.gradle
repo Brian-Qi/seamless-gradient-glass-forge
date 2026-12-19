@@ -1,0 +1,66 @@
+plugins {
+    id 'java'
+    id 'idea'
+    id 'eclipse'
+    id 'net.minecraftforge.gradle' version '[7.0.17,8)'
+}
+
+version = '0.6.7-forge+1.21.10'
+group = 'com.ixce'
+
+base {
+    archivesName = 'seamless-gradient-glass'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+minecraft {
+    mappings channel: 'official', version: '1.21.10'
+
+    runs {
+        configureEach {
+            workingDir = layout.projectDirectory.dir('run')
+            systemProperty 'eventbus.api.strictRuntimeChecks', 'true'
+        }
+
+        register('client')
+
+        register('server') {
+            args '--nogui'
+        }
+    }
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    maven { url = 'https://maven.aliyun.com/repository/public' }
+    mavenCentral()
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+}
+
+dependencies {
+    implementation minecraft.dependency('net.minecraftforge:forge:1.21.10-60.1.18')
+    annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.1'
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/mods.toml') {
+        expand(version: project.version)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+jar {
+    manifest {
+        attributes 'MixinConfigs': 'gradientglass.mixins.json'
+    }
+    from(rootProject.file('LICENSE')) {
+        rename { "${it}_seamless-gradient-glass" }
+    }
+}

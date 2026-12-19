@@ -1,0 +1,29 @@
+modLoader="javafml"
+loaderVersion="[11,)"
+license="MIT"
+issueTrackerURL="https://github.com/iXce903/seamless-gradient-glass/issues"
+
+[[mods]]
+modId="gradientglass"
+version="${version}"
+displayName="Seamless Gradient Glass"
+authors="iXce903"
+logoFile="assets/gradientglass/icon.png"
+description='''Connected glass with smooth transitions between neighboring dye colors.'''
+
+[[mixins]]
+config="gradientglass.mixins.json"
+
+[[dependencies.gradientglass]]
+    modId="neoforge"
+    type="required"
+    versionRange="[26.1.2,)"
+    ordering="NONE"
+    side="CLIENT"
+
+[[dependencies.gradientglass]]
+    modId="minecraft"
+    type="required"
+    versionRange="[26.1.2,26.2)"
+    ordering="NONE"
+    side="CLIENT"

@@ -1,0 +1,69 @@
+plugins {
+    id 'java'
+    id 'idea'
+    id 'eclipse'
+    id 'net.minecraftforge.gradle' version '[7.0.17,8)'
+}
+
+def mcVersion = '26.1.2'
+def forgeVersion = '26.1.2-64.1.7'
+
+version = "0.6.7-forge+${mcVersion}"
+group = 'com.ixce'
+
+base {
+    archivesName = 'seamless-gradient-glass'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+minecraft {
+    runs {
+        configureEach {
+            workingDir = layout.projectDirectory.dir('run')
+            systemProperty 'eventbus.api.strictRuntimeChecks', 'true'
+        }
+
+        register('client')
+
+        register('server') {
+            args '--nogui'
+        }
+    }
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    // Prefer fast mirrors for common Maven Central libraries; Forge-only artifacts fall through below.
+    maven { url = 'https://maven.aliyun.com/repository/public' }
+    mavenCentral()
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+}
+
+dependencies {
+    implementation minecraft.dependency("net.minecraftforge:forge:${forgeVersion}")
+    annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.6'
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/mods.toml') {
+        expand(version: project.version)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 25
+}
+
+jar {
+    manifest {
+        attributes 'MixinConfigs': 'gradientglass.mixins.json'
+    }
+    from(rootProject.file('LICENSE')) {
+        rename { "${it}_seamless-gradient-glass" }
+    }
+}
+

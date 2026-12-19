@@ -1,0 +1,37 @@
+package com.ixce.gradientglass.compat;
+
+import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.core.Direction;
+import net.minecraftforge.client.model.pipeline.QuadBakingVertexConsumer;
+import org.jetbrains.annotations.Nullable;
+
+/** A single quad produced by the glass models, before conversion to a vanilla baked quad. */
+public record EmittedQuad(@Nullable Direction face, float[] xs, float[] ys, float[] zs,
+                          float[] us, float[] vs, int[] colors, boolean colored,
+                          @Nullable TextureAtlasSprite sprite, @Nullable RenderType layer,
+                          @Nullable BakedQuad original) {
+    public BakedQuad toBakedQuad() {
+        if (original != null) return original;
+        var builder = new QuadBakingVertexConsumer.Buffered();
+        builder.setDirection(face == null ? Direction.UP : face);
+        builder.setSprite(sprite);
+        builder.setTintIndex(-1);
+        builder.setShade(true);
+        builder.setHasAmbientOcclusion(true);
+        float nx = face == null ? 0 : face.getStepX();
+        float ny = face == null ? 0 : face.getStepY();
+        float nz = face == null ? 0 : face.getStepZ();
+        for (int i = 0; i < 4; i++) {
+            int c = colors[i];
+            builder.vertex(xs[i], ys[i], zs[i])
+                    .color((c >> 16) & 255, (c >> 8) & 255, c & 255, (c >>> 24) & 255)
+                    .uv(us[i], vs[i])
+                    .uv2(0, 0)
+                    .normal(nx, ny, nz)
+                    .endVertex();
+        }
+        return builder.getQuad();
+    }
+}
